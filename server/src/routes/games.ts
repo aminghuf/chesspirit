@@ -12,6 +12,7 @@ import { analysisDepth } from '../chess/engine.js';
 import { GAME_SOURCES } from '../dbMigrations.js';
 import { Chess } from 'chess.js';
 import { clearLiveBotGame, loadLiveBotGame, resumableSummary } from '../chess/liveBotGames.js';
+import { getModel } from '../scout/store.js';
 
 const TIME_CLASSES = ['bullet', 'blitz', 'rapid', 'daily'] as const;
 
@@ -135,7 +136,13 @@ router.get('/live', (c) => {
     });
   }
 
-  return c.json({ bot: resumableSummary(loadLiveBotGame(user.id)), pvp });
+  const liveRow = loadLiveBotGame(user.id);
+  const bot = resumableSummary(liveRow);
+  if (bot && liveRow?.opponent_model_id) {
+    const scouted = getModel(user.id, liveRow.opponent_model_id);
+    bot.opponent = scouted ? { id: scouted.id, username: scouted.username } : null;
+  }
+  return c.json({ bot, pvp });
 });
 
 /** "Start a new one instead" — throw away the stored bot game. */

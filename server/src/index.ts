@@ -31,6 +31,7 @@ import { startChessComSync } from './autoImport.js';
 import learnRoutes from './routes/learn.js';
 import shareRoutes from './routes/share.js';
 import tryRoutes from './routes/try.js';
+import scoutRoutes from './routes/scout.js';
 import { renderIndexHtml } from './share/html.js';
 import { attachPlayWebSocket } from './ws/play.js';
 import { attachLobbyWebSocket } from './ws/lobby.js';
@@ -123,6 +124,7 @@ app.route('/api/achievements', achievementsRoutes);
 app.route('/api/learn', learnRoutes);
 app.route('/api/share', shareRoutes);
 app.route('/api/try', tryRoutes);
+app.route('/api/scout', scoutRoutes);
 
 // In production, serve the built web app
 import { existsSync, readFileSync } from 'node:fs';

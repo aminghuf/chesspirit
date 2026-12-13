@@ -6,6 +6,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Scout: prepare for a specific opponent
+
+- **New: Scout** (`/scout`). Type any public Chess.com or Lichess username and
+  Chesspirit reads their recent games (50–300) and builds a model of how they
+  play: record with each colour, repertoire (first move, answers to 1.e4 and
+  1.d4), most played openings with their score, and style next to an average
+  player's (captures, checks, early queen, castling, game length). *Their
+  tree* walks every position from their games with what they — or their
+  opponents — played there and how they scored.
+- **Preparation against them.** In the background, Stockfish walks their book
+  and finds where they go wrong (moves they repeat that lose material or
+  position, with the punishing reply and its line), where they are dangerous
+  (lines they score well in, with the best answer), and lines to drill: their
+  most played moves, and at each of yours a reply within 0.3 pawns of the
+  engine's best that keeps you inside their known answers, preferring the one
+  that has done worst for them. The lines run in the opening trainer's drill,
+  branches and review queue included.
+- **Play their clone.** *Play their clone* starts a bot game against a bot that
+  plays their own moves, as often as they played them, while the position is
+  in their games, and after that picks among Stockfish's top five moves the
+  way a player of their rating and style would. The game shows when a move
+  came straight from their games, resumes like any bot game, and is saved as
+  "<name> (clone)".
+
 ### Public site, try-it and shared reviews
 
 - **The self-hosting page has its own address: `/self-host`.** chesspirit.app
